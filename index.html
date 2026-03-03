@@ -1,142 +1,37 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gerador Inteligente de Sensibilidade</title>
-
-<style>
-body{
-    margin:0;
-    font-family: Arial, sans-serif;
-    background:#000;
-    color:#fff;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-}
-
-.container{
-    width:360px;
-    background:#0a0a0a;
-    padding:25px;
-    border-radius:15px;
-    box-shadow:0 0 25px #ff000044;
-}
-
-h2{
-    text-align:center;
-    border:2px solid red;
-    padding:10px;
-    margin-bottom:20px;
-}
-
-label{
-    font-size:14px;
-    display:block;
-    margin-top:15px;
-}
-
-input[type=range]{
-    width:100%;
-    accent-color:red;
-}
-
-select{
-    width:100%;
-    padding:8px;
-    margin-top:5px;
-    background:#111;
-    color:white;
-    border:1px solid red;
-}
-
-button{
-    width:100%;
-    padding:12px;
-    margin-top:20px;
-    background:red;
-    color:white;
-    border:none;
-    font-weight:bold;
-    cursor:pointer;
-    transition:0.3s;
-}
-
-button:hover{
-    background:#ff1a1a;
-}
-
-.result{
-    margin-top:20px;
-    background:#111;
-    padding:15px;
-    border-radius:10px;
-    display:none;
-}
-
-.result span{
-    color:red;
-    font-weight:bold;
-}
-
-.loading{
-    display:none;
-    text-align:center;
-    margin-top:20px;
-}
-
-.loader{
-    border:6px solid #111;
-    border-top:6px solid red;
-    border-radius:50%;
-    width:50px;
-    height:50px;
-    margin:auto;
-    animation:spin 1s linear infinite;
-}
-
-@keyframes spin{
-    0%{transform:rotate(0deg);}
-    100%{transform:rotate(360deg);}
-}
-</style>
-</head>
-
-<body>
-
-<div class="container">
-<h2>Gerador Inteligente de Sensibilidade</h2>
-
-<label>🎯 Foco em CAPA</label>
-<input type="range" id="capa" min="0" max="100" value="50">
-
-<label>🎯 Precisão / Controle</label>
-<input type="range" id="controle" min="0" max="100" value="50">
-
-<label>⚡ Velocidade da Mira</label>
-<input type="range" id="velocidade" min="0" max="100" value="50">
-
-<label>📱 Tipo do Celular</label>
-<select id="celular">
-<option value="fraco">Fraco</option>
-<option value="medio">Médio</option>
-<option value="forte">Forte</option>
-</select>
-
-<button onclick="gerar()">GERAR SENSIBILIDADE</button>
-
-<div class="loading" id="loading">
-<p>Gerando Sensi...</p>
-<div class="loader"></div>
-</div>
-
-<div class="result" id="resultado"></div>
-
-</div>
-
 <script>
+
+// ===============================
+// 🔐 CONFIGURAÇÃO DE ACESSO
+// ===============================
+
+// 👤 TROCA O USUÁRIO AQUI
+let usuarioCorreto = "dono1";
+
+// 🔐 TROCA A SENHA AQUI
+let senhaCorreta = "dono1";
+
+
+// ===============================
+// 🔑 SISTEMA DE LOGIN
+// ===============================
+
+function verificar(){
+
+    let usuarioDigitado = document.getElementById("usuario").value;
+    let senhaDigitada = document.getElementById("senha").value;
+
+    if(usuarioDigitado === usuarioCorreto && senhaDigitada === senhaCorreta){
+        document.getElementById("login").style.display="none";
+        document.getElementById("conteudo").style.display="block";
+    }else{
+        document.getElementById("erro").innerText="Usuário ou senha incorretos!";
+    }
+}
+
+
+// ===============================
+// 🎯 GERADOR DE SENSIBILIDADE
+// ===============================
 
 function limitar(v){
     return Math.max(0, Math.min(200, Math.round(v)));
@@ -185,12 +80,12 @@ function gerar(){
 
         document.getElementById("resultado").innerHTML = `
         <h3>Sensibilidade Gerada:</h3>
-        Geral: <span>${geral}</span><br>
-        Red Dot: <span>${red}</span><br>
-        Mira 2x: <span>${x2}</span><br>
-        Mira 4x: <span>${x4}</span><br>
-        AWM: <span>${awm}</span><br>
-        Olhadinha: <span>${olho}</span>
+        Geral: <span style="color:red">${geral}</span><br>
+        Red Dot: <span style="color:red">${red}</span><br>
+        Mira 2x: <span style="color:red">${x2}</span><br>
+        Mira 4x: <span style="color:red">${x4}</span><br>
+        AWM: <span style="color:red">${awm}</span><br>
+        Olhadinha: <span style="color:red">${olho}</span>
         <br><br>
         <em>Pronto pra jogar, bom capa!</em>
         `;
@@ -198,6 +93,3 @@ function gerar(){
 }
 
 </script>
-
-</body>
-</html>
